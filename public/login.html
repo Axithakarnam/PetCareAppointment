@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">
+    <div class="header-left">
+        <img src="images/care.jpg" alt="logo">
+        <h2>CareMyPet</h2>
+    </div>
+
+    <div>
+        <a href="register.html" class="nav-btn">New Registration</a>
+    </div>
+</div>
+
+<div class="overlay">
+    <div class="card">
+        <h2>🔓 Login</h2>
+
+        <input id="loginEmail" placeholder="Email">
+        
+        <div style="position: relative;">
+        <input id="loginPassword" type="password" placeholder="Password">
+        <span onclick="togglePassword('loginPassword', this)" 
+                style="position:absolute; right:10px; top:50%; transform:translateY(-50%); cursor:pointer;">
+                👁
+        </span>
+        </div>
+
+        <!-- ✅ FIXED FUNCTION NAME -->
+        <button onclick="loginUser()">Login</button>
+
+        <p style="margin-top: 10px;">
+            <a href="forgot.html">Forgot Password?</a>
+        </p>
+
+        <p>
+            Create a New Account <a href="register.html">Create Account</a>
+        </p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

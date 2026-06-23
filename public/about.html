@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - CareMyPet</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: url("images/Pets.png") no-repeat center center/cover;
+    background-attachment: fixed;
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 20px;
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    z-index: 1000;
+    box-sizing: border-box; /* ADD (VERY IMPORTANT) */
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+.logo img {
+    width: 35px;
+    border-radius: 50%;
+}
+
+.nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-buttons a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    padding: 5px 0;
+    line-height: 1;
+    display: inline-block;
+    border-bottom: 2px solid transparent;
+    transition: color 0.3s, border-color 0.3s;
+}
+
+.nav-buttons a:hover {
+    color: #5ef3ec;
+    border-bottom: 2px solid #2bf0df;
+}
+
+/* MAIN */
+.container {
+    margin-top: 120px;
+    padding: 20px;
+}
+
+/* CARDS */
+.card {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(12px);
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    width: 85%;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* TITLES */
+.title {
+    text-align: center;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.card h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* LIST */
+ul {
+    list-style-position: inside;  
+    text-align: center;           
+    padding-left: 0;              
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+/* HIGHLIGHT */
+.highlight {
+    color: #6C63FF;
+    font-weight: bold;
+}
+
+/* TEAM GRID */
+.team {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+/* TEAM CARD */
+.member {
+    background: linear-gradient(135deg, #ffffff, #f3f3ff);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.member:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+/* NAME BADGES */
+.member h3 {
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 20px;
+    color: white;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+/* DIFFERENT COLORS */
+.member:nth-child(1) h3 {
+    background: linear-gradient(45deg, #6C63FF, #4CAF50);
+}
+
+.member:nth-child(2) h3 {
+    background: linear-gradient(45deg, #FF7A18, #FFB347);
+}
+
+.member:nth-child(3) h3 {
+    background: linear-gradient(45deg, #00C9FF, #92FE9D);
+}
+
+/* ROLE TEXT */
+.member p {
+    color: #555;
+    font-weight: 500;
+}
+
+/* CONTACT TEXT */
+.card p {
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">
+        <img src="Images/care.jpg">
+        CareMyPet
+    </div>
+
+    <div class="nav-buttons">
+        <a href="HomePage.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="Booking.html">Book Now</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="title">
+        <h1>About Us 🐾</h1>
+    </div>
+
+    <!-- INTRO -->
+    <div class="card">
+        <h2>Who We Are</h2>
+        <p>
+            Welcome to <span class="highlight">CareMyPet</span> — your trusted partner in pet care.
+            We are dedicated to providing high-quality services to ensure your pets stay happy, healthy, and safe.
+        </p>
+    </div>
+
+    <!-- MISSION -->
+    <div class="card">
+        <h2>Our Mission</h2>
+        <p>
+            Our mission is to make pet care simple, accessible, and reliable. 
+            We aim to connect pet owners with professional services like grooming, veterinary care, training, and more.
+        </p>
+    </div>
+
+    <!-- WHY CHOOSE US -->
+    <div class="card">
+        <h2>Why Choose Us?</h2>
+        <ul>
+            <li>✔ Trusted & experienced professionals</li>
+            <li>✔ Easy online booking system</li>
+            <li>✔ Affordable pricing</li>
+            <li>✔ Wide range of services</li>
+            <li>✔ Safe and reliable pet care</li>
+        </ul>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="card">
+        <h2>Our Services</h2>
+        <ul>
+            <li>🐾 Grooming & Mobile Grooming</li>
+            <li>🩺 Vet Consultation</li>
+            <li>💉 Vaccination</li>
+            <li>🎓 Training</li>
+            <li>🏠 Pet Boarding & Sitting</li>
+        </ul>
+    </div>
+
+    <!-- TRUST -->
+    <div class="card">
+        <h2>Building Trust ❤️</h2>
+        <p>
+            We ensure 
+            <span class="highlight">safe handling, professional care, and complete transparency</span>.
+        </p>
+    </div>
+
+    <!-- TEAM -->
+    <div class="card">
+        <h2>Our Team</h2>
+
+        <div class="team">
+            <div class="member">
+                <h3>🩺 Dr. Alice</h3>
+                <p>Veterinarian</p>
+            </div>
+
+            <div class="member">
+                <h3>✂️ Peem</h3>
+                <p>Pet Groomer</p>
+            </div>
+
+            <div class="member">
+                <h3>🎓 Phum</h3>
+                <p>Trainer</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="card">
+        <h2>Contact Us</h2>
+        <p>Email: support@caremypet.com</p>
+        <p>Phone: +91 9876543210</p>
+    </div>
+
+</div>
+
+</body>
+</html>

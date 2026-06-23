@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Confirm Booking</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #6C63FF, #4CAF50);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
+/* CARD */
+.box {
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    width: 350px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* TITLE */
+h2 {
+    margin-bottom: 10px;
+}
+
+/* DETAILS */
+.detail {
+    margin: 8px 0;
+    font-size: 14px;
+    text-align: left;
+}
+
+/* BUTTONS */
+.btn-group {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.btn {
+    padding: 10px 15px;
+    border-radius: 20px;
+    text-decoration: none;
+    color: white;
+    cursor: pointer;
+    border: none;
+}
+
+/* COLORS */
+.update { background: #f39c12; }
+.cancel { background: #e74c3c; }
+.confirm { background: #2ecc71; }
+
+.btn:hover {
+    opacity: 0.85;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+    <h2>🐾 Confirm Booking</h2>
+    <p>Please verify your details</p>
+
+    <p class="detail"><b>Pet:</b> <span id="pet"></span></p>
+    <p class="detail"><b>Breed:</b> <span id="breed"></span></p>
+    <p class="detail"><b>Service:</b> <span id="service"></span></p>
+    <p class="detail"><b>Date:</b> <span id="date"></span></p>
+    <p class="detail"><b>Time:</b> <span id="time"></span></p>
+    <p class="detail"><b>Pet Name:</b> <span id="petName"></span></p>
+    <p class="detail"><b>Phone:</b> <span id="phone"></span></p>
+    <p class="detail" id="addressRow" style="display:none;">
+        <b>Address:</b> <span id="address"></span>
+    </p>
+
+    <div class="btn-group">
+        <button class="btn update" onclick="updateBooking()">Update</button>
+        <button class="btn cancel" onclick="cancelBooking()">Cancel</button>
+        <button class="btn confirm" onclick="confirmBooking()">Confirm</button>
+    </div>
+</div>
+
+<script>
+
+// ✅ LOAD FULL BOOKING DATA
+let data = JSON.parse(localStorage.getItem("bookingData"));
+
+// safety check
+if (!data) {
+    alert("No booking data found!");
+    window.location.href = "Booking.html";
+}
+
+// ✅ DISPLAY DATA
+document.getElementById("pet").innerText = data.pet;
+document.getElementById("breed").innerText = data.breed;
+document.getElementById("service").innerText = data.service;
+document.getElementById("date").innerText = data.date;
+document.getElementById("time").innerText = data.time;
+document.getElementById("petName").innerText = data.petName;
+document.getElementById("phone").innerText = data.phone;
+
+// show address only if exists
+if (data.address) {
+    document.getElementById("addressRow").style.display = "block";
+    document.getElementById("address").innerText = data.address;
+}
+
+// ✅ UPDATE → go back to booking page
+function updateBooking() {
+    window.location.href = "Booking.html";
+}
+
+// ✅ CANCEL → clear only booking data
+function cancelBooking() {
+    localStorage.removeItem("bookingData");
+    window.location.href = "HomePage.html";
+}
+
+// ✅ CONFIRM → SAVE TO DATABASE
+async function confirmBooking() {
+
+    try {
+        let res = await fetch("http://localhost:3000/bookAppointment", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        });
+
+        if (res.ok) {
+            alert("Booking Confirmed!");
+
+            // ✅ Save for MyBookings page
+            let bookings = JSON.parse(localStorage.getItem("myBookings")) || [];
+            bookings.push(data);
+            localStorage.setItem("myBookings", JSON.stringify(bookings));
+
+            // clear temp data
+            localStorage.removeItem("bookingData");
+
+            window.location.href = "MyBookings.html";
+        } else {
+            alert("Booking failed!");
+        }
+
+    } catch (err) {
+        alert("Server not running!");
+    }
+}
+
+</script>
+
+</body>
+</html>

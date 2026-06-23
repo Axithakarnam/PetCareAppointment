@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Appointment</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: url("images/Border.png") no-repeat center top;
+    background-size: cover;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.2);
+    z-index: -1;
+}
+
+.navbar {
+    position: fixed;   
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 20px; 
+    box-sizing: border-box;
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(10px);
+    z-index: 1000;  
+}
+
+.container {
+    padding: 40px;
+    max-width: 650px;
+    margin: 150px auto;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 25px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+h2 { text-align: center; }
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    border-radius: 12px;
+    border: none;
+}
+
+.time-slots {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.slot {
+    padding: 10px 15px;
+    margin: 5px;
+    border-radius: 20px;
+    border: 1px solid #8A7CFF;
+    cursor: pointer;
+}
+
+.slot.active {
+    background: #8A7CFF;
+    color: white;
+}
+
+.btn {
+    margin-top: 25px;
+    width: 100%;
+    padding: 14px;
+    background: #8A7CFF;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+    font-weight: bold;
+    color: #4CAF50;
+    gap: 6px;
+}
+
+.nav-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+}
+
+.nav-buttons a {
+    margin-left: 10px;
+    padding: 8px 15px;
+    border-radius: 20px;
+    text-decoration: none;
+    background: #6C63FF;
+    color: white;
+    transition: 0.3s;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">
+        <img src="images/care.jpg" class="nav-icon">
+        <span>CareMyPet</span> 
+    </div>
+    <div class="nav-buttons">
+        <a href="HomePage.html">Home</a>
+    </div>
+</div>
+
+<div class="container">
+    <h2>Book Appointment</h2>
+
+    <label>Select Pet</label>
+    <select id="petType" onchange="updateBreeds()">
+        <option>Dog</option>
+        <option>Cat</option>
+        <option>Bird</option>
+        <option>Rabbit</option>
+        <option>Turtle</option>
+    </select>
+
+    <label>Select Breed</label>
+    <select id="breed"></select>
+
+    <input type="text" id="otherBreed" placeholder="Enter Breed" style="display:none;">
+
+    <label>Select Service</label>
+    <select id="service">
+        <option>Grooming</option>
+        <option>Mobile Grooming</option>
+        <option>Vet Consultation</option>
+        <option>Vaccination</option>
+        <option>Training</option>
+        <option>Pet Boarding</option>
+        <option>Pet Setting</option>
+    </select>
+
+    <label id="addressLabel" style="display:none;">Address</label>
+    <input type="text" id="address" style="display:none;">
+
+    <label>Select Date</label>
+    <input type="date" id="date">
+
+    <label>Select Time</label>
+    <div class="time-slots">
+        <div class="slot" onclick="selectSlot(this)">10:00 AM</div>
+        <div class="slot" onclick="selectSlot(this)">11:00 AM</div>
+        <div class="slot" onclick="selectSlot(this)">2:00 PM</div>
+    </div>
+
+    <label>Pet Name</label>
+    <input type="text" id="petName">
+
+    <label>Phone</label>
+    <input type="text" id="phone">
+
+    <button class="btn" onclick="book()">Confirm Booking</button>
+</div>
+
+<script>
+let selectedTime = "";
+
+// 🔐 protect page
+if (!localStorage.getItem("userEmail")) {
+    alert("Please login first!");
+    window.location.href = "login.html";
+}
+
+const breeds = {
+    Dog: ["Labrador", "Pug", "Other"],
+    Cat: ["Persian", "Other"],
+    Bird: ["Parrot", "Other"],
+    Rabbit: ["Dutch", "Other"],
+    Turtle: ["Box Turtle", "Other"]
+};
+
+function updateBreeds() {
+    let pet = document.getElementById("petType").value;
+    let breed = document.getElementById("breed");
+    breed.innerHTML = "";
+
+    breeds[pet].forEach(b => {
+        let opt = document.createElement("option");
+        opt.text = b;
+        breed.add(opt);
+    });
+
+    checkOther();
+}
+
+function checkOther() {
+    let breed = document.getElementById("breed").value;
+    document.getElementById("otherBreed").style.display =
+        (breed === "Other") ? "block" : "none";
+}
+
+function selectSlot(el) {
+    document.querySelectorAll(".slot").forEach(s => s.classList.remove("active"));
+    el.classList.add("active");
+    selectedTime = el.innerText;
+}
+
+document.getElementById("breed").addEventListener("change", checkOther);
+
+document.getElementById("service").addEventListener("change", function() {
+    let address = document.getElementById("address");
+    let label = document.getElementById("addressLabel");
+
+    if (this.value === "Mobile Grooming") {
+        address.style.display = "block";
+        label.style.display = "block";
+    } else {
+        address.style.display = "none";
+        label.style.display = "none";
+    }
+});
+
+// ✅ BOOK FUNCTION (CONNECTED TO MYSQL BACKEND)
+function book() {
+
+    let breedValue = document.getElementById("breed").value;
+
+    let data = {
+        userEmail: localStorage.getItem("userEmail"),
+        pet: document.getElementById("petType").value,
+        breed: (breedValue === "Other")
+            ? document.getElementById("otherBreed").value
+            : breedValue,
+        service: document.getElementById("service").value,
+        date: document.getElementById("date").value,
+        time: selectedTime,
+        petName: document.getElementById("petName").value,
+        phone: document.getElementById("phone").value,
+        address: document.getElementById("address").value
+    };
+
+    // validation
+    if (!selectedTime) {
+        alert("Please select time!");
+        return;
+    }
+
+    if (!data.petName || !data.phone || !data.date) {
+        alert("Fill all fields!");
+        return;
+    }
+
+    // ✅ SAVE TEMP DATA (NOT DB)
+    localStorage.setItem("bookingData", JSON.stringify(data));
+
+    // phone validation
+    let phone = document.getElementById("phone").value;
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+        alert("Phone number must be exactly 10 digits!");
+        return;
+    }
+
+    // ✅ GO TO CONFIRM PAGE
+    window.location.href = "confirmation.html";
+}
+
+// ✅ AUTO-FILL PET + SERVICE
+window.onload = function () {
+    updateBreeds();
+
+    document.getElementById("date").min =
+        new Date().toISOString().split("T")[0];
+
+    let savedData = JSON.parse(localStorage.getItem("bookingData"));
+
+    // ✅ PRIORITY 1: bookingData (Update case)
+    if (savedData) {
+
+        document.getElementById("petType").value = savedData.pet;
+        updateBreeds();
+
+        document.getElementById("service").value = savedData.service;
+        document.getElementById("date").value = savedData.date;
+        document.getElementById("petName").value = savedData.petName;
+        document.getElementById("phone").value = savedData.phone;
+        document.getElementById("address").value = savedData.address;
+
+        if (savedData.service === "Mobile Grooming") {
+            document.getElementById("address").style.display = "block";
+            document.getElementById("addressLabel").style.display = "block";
+        }
+
+        // breed fix
+        let breedDropdown = document.getElementById("breed");
+        let otherBreedInput = document.getElementById("otherBreed");
+
+        let breedExists = false;
+
+        for (let i = 0; i < breedDropdown.options.length; i++) {
+            if (breedDropdown.options[i].value === savedData.breed) {
+                breedExists = true;
+                break;
+            }
+        }
+
+        if (breedExists) {
+            breedDropdown.value = savedData.breed;
+        } else {
+            breedDropdown.value = "Other";
+            otherBreedInput.style.display = "block";
+            otherBreedInput.value = savedData.breed;
+        }
+
+        selectedTime = savedData.time;
+
+        document.querySelectorAll(".slot").forEach(btn => {
+            if (btn.innerText === selectedTime) {
+                btn.classList.add("active");
+            }
+        });
+
+    } 
+    // ✅ PRIORITY 2: Home page selection
+    else {
+
+        let savedPet = localStorage.getItem("selectedPet");
+        let savedService = localStorage.getItem("selectedService");
+
+        if (savedPet) {
+            document.getElementById("petType").value = savedPet;
+            updateBreeds();
+        }
+
+        if (savedService) {
+            document.getElementById("service").value = savedService;
+
+            if (savedService === "Mobile Grooming") {
+                document.getElementById("address").style.display = "block";
+                document.getElementById("addressLabel").style.display = "block";
+            }
+        }
+    }
+};
+
+function goToConfirm() {
+    window.location.href = "confirmation.html";
+}
+
+</script>
+
+</body>
+
+</html>

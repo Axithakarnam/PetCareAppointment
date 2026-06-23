@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Forgot Password - CareMyPet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">
+    <div class="header-left">
+        <img src="images/care.jpg" alt="logo">
+        <h2>CareMyPet</h2>
+    </div>
+
+    <div>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+    </div>
+</div>
+
+<div class="overlay">
+    <div class="card">
+        <h2>Reset Password 🔑</h2>
+
+        <input id="resetEmail" placeholder="Enter your Email">
+        <div style="position: relative;">
+        <input id="newPassword" type="password" placeholder="New Password">
+        <span onclick="togglePassword('newPassword', this)" 
+            style="position:absolute; right:10px; top:50%; transform:translateY(-50%); cursor:pointer;">
+            👁
+        </span>
+    </div>
+
+    <div style="position: relative;">
+        <input id="confirmNewPassword" type="password" placeholder="Confirm Password">
+        <span onclick="togglePassword('confirmNewPassword', this)" 
+            style="position:absolute; right:10px; top:50%; transform:translateY(-50%); cursor:pointer;">
+            👁
+        </span>
+    </div>
+
+        <!-- ⚠️ This function must exist in script.js -->
+        <button onclick="resetPassword()">Reset Password</button>
+
+        <p><a href="login.html">Back to Login</a></p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

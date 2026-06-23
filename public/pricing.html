@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: url("images/Pets.png") no-repeat center center/cover;
+    background-attachment: fixed;
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;              
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+.logo img {
+    width: 35px;
+    border-radius: 50%;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 8px;              
+    flex-shrink: 1;        
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.nav-buttons a {
+    margin: 5px;              
+    padding: 6px 12px;       
+    border-radius: 20px;
+    background: #6C63FF;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;        
+}
+
+/* TITLE */
+.title {
+    text-align: center;
+    margin: 120px 0 30px;
+    color: white;
+}
+
+/* GRID - FIXED 3 PER ROW */
+.grid {
+    width: 85%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    justify-content: center;
+}
+
+/* CARD */
+.card {
+    background: rgba(255,255,255,0.95);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.03);
+}
+
+/* ICON */
+.icon {
+    font-size: 30px;
+}
+
+/* PRICE */
+.price {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.normal {
+    color: #1565c0;
+}
+
+.advanced {
+    color: #d84315;
+}
+
+/* BUTTON */
+.btn {
+    margin-top: 10px;
+    padding: 8px 15px;
+    border-radius: 20px;
+    background: linear-gradient(45deg, #6C63FF, #8A7CFF);
+    color: white;
+    cursor: pointer;
+    border: none;
+}
+
+/* SPECIAL TITLE */
+.special-title {
+    text-align: center;
+    color: white;
+    margin: 50px 0 25px;
+}
+
+/* SPECIAL ROW - BIGGER BOXES */
+.special-row {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+/* BIGGER SPECIAL CARDS */
+.special-row .card {
+    width: 280px;
+    padding: 30px;
+    font-size: 18px;
+}
+
+.special-row h3 {
+    font-size: 22px;
+}
+
+.pet-sitting {
+    grid-column: 2 / 3;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="navbar">
+    <div class="logo">
+        <img src="Images/care.jpg">
+        CareMyPet
+    </div>
+
+    <div class="nav-buttons">
+        <a href="HomePage.html">Home</a>
+        <a href="Booking.html">Book Now</a>
+    </div>
+</div>
+
+<div class="title">
+    <h1>Our Pricing 🐾</h1>
+</div>
+
+<!-- SERVICES -->
+<div class="grid">
+
+    <div class="card">
+        <div class="icon">✂️</div>
+        <h3>Grooming</h3>
+        <div class="price normal">Normal : ₹700</div>
+        <div class="price advanced">Advanced : ₹1200</div>
+        <button class="btn" onclick="selectService('Grooming')">Book</button>
+    </div>
+
+    <div class="card">
+        <div class="icon">🚗</div>
+        <h3>Mobile Grooming</h3>
+        <div class="price normal">Normal : ₹1000</div>
+        <div class="price advanced">Advanced : ₹1500</div>
+        <button class="btn" onclick="selectService('Mobile Grooming')">Book</button>
+    </div>
+
+    <div class="card">
+        <div class="icon">🩺</div>
+        <h3>Vet Consultation</h3>
+        <div class="price normal">Normal : ₹699</div>
+        <div class="price advanced">Advanced : ₹900</div>
+        <button class="btn" onclick="selectService('Vet Consultation')">Book</button>
+    </div>
+
+    <div class="card">
+        <div class="icon">💉</div>
+        <h3>Vaccination</h3>
+        <div class="price normal">Normal : ₹800</div>
+        <div class="price advanced">Advanced : ₹1200</div>
+        <button class="btn" onclick="selectService('Vaccination')">Book</button>
+    </div>
+
+    <div class="card">
+        <div class="icon">🎓</div>
+        <h3>Training</h3>
+        <div class="price normal">Normal : ₹1200</div>
+        <div class="price advanced">Advanced : ₹2000</div>
+        <button class="btn" onclick="selectService('Training')">Book</button>
+    </div>
+
+    <div class="card">
+        <div class="icon">🏠</div>
+        <h3>Pet Boarding</h3>
+        <div class="price normal">Normal : ₹1000</div>
+        <div class="price advanced">Advanced : ₹1800</div>
+        <button class="btn" onclick="selectService('Pet Boarding')">Book</button>
+    </div>
+
+    <div class="card pet-sitting">
+        <div class="icon">🐾</div>
+        <h3>Pet Sitting</h3>
+        <div class="price normal">Normal : ₹900</div>
+        <div class="price advanced">Advanced : ₹1500</div>
+        <button class="btn" onclick="selectService('Pet Sitting')">Book</button>
+    </div>
+
+</div>
+
+<!-- SPECIAL -->
+<div class="special-title">
+    <h2>Special Services ✨</h2>
+</div>
+
+<div class="special-row">
+
+    <div class="card">
+        <h3>Surgery</h3>
+        <div class="price">₹5000 - ₹8000</div>
+    </div>
+
+    <div class="card">
+        <h3>Dental Care</h3>
+        <div class="price">₹2000 - ₹3500</div>
+    </div>
+
+    <div class="card">
+        <h3>Emergency Care</h3>
+        <div class="price">₹3000 - ₹5000</div>
+    </div>
+
+</div>
+
+<!-- JS -->
+<script>
+function selectService(service){
+    localStorage.setItem("selectedService", service);
+    localStorage.removeItem("bookingData");
+    window.location.href = "Booking.html";
+}
+</script>
+
+</body>
+</html>

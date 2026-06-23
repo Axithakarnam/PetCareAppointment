@@ -1,0 +1,34 @@
+CREATE TABLE Users (
+    user_id NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    email VARCHAR2(100) NOT NULL UNIQUE,
+    password VARCHAR2(100) NOT NULL,
+    phone VARCHAR2(15)
+);
+
+CREATE TABLE pets (
+    id NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name VARCHAR2(100),
+    type VARCHAR2(50),
+    age NUMBER,
+    ownerEmail VARCHAR2(100)
+);
+
+CREATE TABLE appointments (
+    id NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    userEmail VARCHAR2(100),
+    petName VARCHAR2(100),
+    date_ VARCHAR2(50),
+    time_ VARCHAR2(50),
+    service VARCHAR2(100),
+    status VARCHAR2(50)
+);
+
+CREATE TABLE reviews (
+    id NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    ownerEmail VARCHAR2(100),
+    rating NUMBER,
+    review_text VARCHAR2(255)
+);
+
+select * from Users;
+

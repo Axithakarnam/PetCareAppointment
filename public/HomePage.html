@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetCare</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #ffffff; /* unified white background */
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    box-sizing: border-box;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 10px 20px;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #4CAF50;
+}
+
+.nav-icon {
+    height: 40px;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links a {
+    margin: 0 10px;
+    text-decoration: none;
+    color: #333;
+}
+
+.nav-links a:hover {
+    color: #6C63FF;
+}
+
+/* BUTTON */
+.btn {
+    padding: 0;
+    background: none;
+    color: #333;
+    border-radius: 0;
+}
+
+.btn:hover {
+    color: #fada96;
+}
+
+/* HERO */
+.hero {
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    padding: 60px;
+    color: white;
+    background: url("Images/pets.png") no-repeat center/cover;
+}
+
+.hero-text {
+    max-width: 500px;
+}
+
+/* SECTIONS */
+.section {
+    padding: 40px;
+    text-align: center;
+    background: #ffffff;
+}
+
+/* CARDS */
+.card-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin: 15px;
+    width: 230px;
+    border-radius: 18px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    text-align: center;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+/* PET */
+.pet-box {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.pet {
+    background: white;
+    padding: 18px 25px;
+    margin: 10px;
+    border-radius: 25px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    cursor: pointer;
+}
+
+.pet:hover {
+    transform: scale(1.05);
+}
+
+.pet.active {
+    background: #6C63FF;
+    color: white;
+}
+
+/* WHY SECTION */
+.why-section {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    padding: 60px 10%;
+    background: white;
+    flex-wrap: wrap;
+}
+
+.why-img img {
+    width: 400px;
+    max-width: 100%;
+    border-radius: 15px;
+}
+
+.why-text {
+    max-width: 500px;
+}
+
+/* PRICING */
+.price-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.price-card {
+    background: white;
+    padding: 20px;
+    width: 200px;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+}
+
+/* EXPERT */
+.expert-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* SAFE */
+.safe-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.safe-card {
+    background: white;
+    padding: 20px;
+    width: 220px;
+    border-radius: 15px;
+    text-align: center;
+
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.safe-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+}
+
+/* FAQ */
+.faq-container {
+    max-width: 600px;
+    margin: auto;
+}
+
+.faq-item {
+    background: white;
+    padding: 15px 20px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.faq-item:hover {
+    transform: translateY(-3px);
+}
+
+/* STEPS */
+.modern-steps {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.step-card {
+    background: white;
+    padding: 20px;
+    width: 200px;
+    border-radius: 15px;
+    text-align: center;
+
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.step-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+}
+
+/* CTA */
+.cta-section-white {
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+    background: white;
+}
+
+.cta-card {
+    background: #f9fafb; /* slight contrast like before */
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: center;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.cta-card:hover {
+    transform: translateY(-5px);
+}
+
+.cta-btn {
+    padding: 10px 25px;
+    background: #6C63FF;
+    color: white;
+    border-radius: 25px;
+    text-decoration: none;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #333;
+    color: white;
+}
+
+/* MODERN HAMBURGER */
+.menu-icon {
+    width: 30px;
+    height: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.menu-icon span {
+    height: 3px;
+    width: 100%;
+    background: #333;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+/* SIDE MENU IMPROVED */
+.side-menu {
+    position: fixed;
+    top: 70px; /* below navbar */
+    right: -270px;
+    width: 260px;
+
+    /* REMOVE height:100% */
+    height: auto;
+
+    /* ADD THIS IMAGE */
+    background: url("Images/rabbit.jpg") no-repeat center/cover;
+
+    border-radius: 20px 0 0 20px;
+    padding: 15px 0;
+
+    box-shadow: -5px 10px 25px rgba(0,0,0,0.1);
+    transition: 0.4s ease;
+    z-index: 2000;
+}
+
+.side-menu::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.2); 
+    border-radius: 20px 0 0 20px;
+}
+
+/* MENU LINKS */
+.side-menu a {
+    position: relative; /* important */
+    display: block;
+    padding: 14px 20px;
+    text-decoration: none;
+    color: white;
+    font-size: 15px;
+    z-index: 2;
+    transition: 0.3s;
+}
+
+.side-menu a:hover {
+    background: rgba(255,255,255,0.2);
+    padding-left: 30px;
+}
+
+/* OVERLAY BACKGROUND */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.1);
+    display: none;
+    z-index: 1500;
+}
+
+.side-menu::before {
+    backdrop-filter: blur(3px);
+}
+
+.nav-btn {
+    display: flex;
+    gap: 8px;              
+    flex-shrink: 1;        
+}
+
+.nav-btn a {
+    margin: 5px;              
+    padding: 6px 12px;       
+    border-radius: 20px;
+    background: #6C63FF;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;        
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+
+    <!-- Logo -->
+    <div class="logo">
+        <img src="Images/care.jpg" class="nav-icon">
+        <span>CareMyPet</span>
+    </div>
+
+    <!-- Right Side -->
+    <div class="nav-right">
+
+        <a href="login.html" onclick="logout()" style="color:red;">Logout</a>
+
+        <!-- Book Button -->
+        <a href="Booking.html" class="btn">Book Now</a>
+        <a href="pricing.html" class="btn">Service Price</a>
+
+        <!-- Hamburger Icon -->
+        <div class="menu-icon" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        
+    </div>
+
+</div>
+
+<!-- Side Menu -->
+<div id="sideMenu" class="side-menu">
+    <a href="Services.html">Services</a>
+    <a href="about.html">About Us</a>
+    <a href="MyBookings.html">My Bookings</a>
+    <a href="Contact.html">Contact</a>
+    <a href="login.html" onclick="logout()" style="color:red;">Logout</a>
+</div>
+
+<div id="overlay" class="overlay" onclick="toggleMenu()"></div>
+
+<!-- Hero -->
+<div class="hero"> 
+    <div class="hero-text"> 
+        <h1>Caring for Your Pets Made Easy</h1> 
+        <p>Book grooming, vet consultation, training and more for your pets.</p> 
+        <a href="Booking.html" class="nav-btn">Book Appointment</a> 
+    </div> 
+</div>
+
+<!-- Pet Types -->
+<div class="section">
+    <h2>Select Your Pet 🐾</h2>
+    <div class="pet-box">
+        <div class="pet" onclick="selectPet('Dog')">🐶 Dog</div>
+        <div class="pet" onclick="selectPet('Cat')">🐱 Cat</div>
+        <div class="pet" onclick="selectPet('Bird')">🐦 Bird</div>
+        <div class="pet" onclick="selectPet('Rabbit')">🐰 Rabbit</div>
+        <div class="pet" onclick="selectPet('Turtle')">🐢 Turtle</div>
+    </div>
+</div>
+
+<script>
+function selectPet(pet){
+    localStorage.setItem("selectedPet", pet);
+
+    document.querySelectorAll(".pet").forEach(p => p.classList.remove("active"));
+    event.target.classList.add("active");
+
+    setTimeout(() => {
+        window.location.href="Services.html";
+    }, 300);
+}
+</script>
+
+<!-- Services -->
+<div class="section">
+    <h2>Our Services 🐾</h2>
+    <div class="card-container">
+        <div class="card"><h3>🛁 Grooming</h3><p>Salon grooming for your pet</p></div>
+        <div class="card"><h3>🚐 Mobile Grooming</h3><p>Grooming service at your home</p></div>
+        <div class="card"><h3>🩺 Vet Consultation</h3><p>Health check for pets</p></div>
+        <div class="card"><h3>💉 Vaccination</h3><p>Protect your pet</p></div>
+        <div class="card"><h3>🎓 Training</h3><p>Behavior training</p></div>
+        <div class="card"><h3>🏠 Pet Boarding</h3><p>Stay at our center</p></div>
+        <div class="card"><h3>🐾 Pet Sitting</h3><p>Care at your home <span style="color:green;">New</span></p></div>
+    </div>
+</div>
+
+<!-- Why Section -->
+<div class="why-section">
+    <div class="why-img">
+        <img src="Images/Grooming.jpg">
+    </div>
+    <div class="why-text">
+        <h2>WHY BOOK SERVICES ON CAREMYPET?</h2>
+        <p>CareMyPet makes pet care simple, convenient, and stress-free.
+            Whether your furry friend needs grooming, a walk, a sitter,
+            expert training, or even a vet visit, we've got it all in one place.
+            With trusted professionals, easy scheduling, and personalized
+            services, you can provide your pet with the best care anytime.
+        </p>
+    </div>
+</div>
+
+<!-- NEW: Pricing -->
+ <div class="section price-section">
+    <h2>Starting Prices 💸</h2>
+
+    <div class="price-container">
+        <div class="price-card">
+            <h3>🛁 Grooming</h3>
+            <p class="price">₹700</p>
+        </div>
+
+        <div class="price-card">
+            <h3>🚐 Mobile Grooming</h3>
+            <p class="price">₹1000</p>
+        </div>
+
+        <div class="price-card">
+            <h3>🩺 Vet</h3>
+            <p class="price">₹699</p>
+        </div>
+
+        <div class="price-card">
+            <h3>💉 Vaccination</h3>
+            <p class="price">₹800</p>
+        </div>
+
+        <div class="price-card">
+            <h3>🎓 Training</h3>
+            <p class="price">₹1200</p>
+        </div>
+
+        <div class="price-card">
+            <h3>🏠 Pet Boarding</h3>
+            <p class="price">₹1000</p>
+        </div>
+
+        <div class="price-card">
+            <h3>🐾 Pet Sitting</h3>
+            <p class="price">₹900</p>
+        </div>
+    </div>
+</div>
+
+<!-- NEW: Experts -->
+<div class="section">
+    <h2>Meet Our Experts 🐾</h2>
+
+    <div class="card-container">
+
+        <div class="card">
+            <img src="Images/phuwin.png" class="expert-img">
+            <h3>Dr. Phuwin</h3>
+            <p>🐶 Dog Specialist & Surgery Expert</p>
+        </div>
+
+        <div class="card">
+            <img src="Images/akshita.png" class="expert-img">
+            <h3>Dr. Akshita</h3>
+            <p>🐱 Cat Care & Nutrition Specialist</p>
+        </div>
+
+        <div class="card">
+            <img src="Images/pond.png" class="expert-img">
+            <h3>Dr. Pond</h3>
+            <p>🩺 General Vet & Emergency Care</p>
+        </div>
+
+        <div class="card">
+            <img src="Images/lavanya.png" class="expert-img">
+            <h3>Dr. Lavanya</h3>
+            <p>💉 Vaccination & Preventive Care Expert</p>
+        </div>
+
+    </div>
+</div>
+
+<!-- NEW: Testimonials -->
+<div class="section">
+    <h2>What Pet Owners Say ❤️</h2>
+
+    <p style="max-width:600px; margin:10px auto 30px; color:#555; font-size:15px;">
+        Our happy pet parents love the convenience and care we provide.
+        From grooming to vet services, we ensure every pet gets the best experience with trusted professionals.
+    </p>
+
+    <div class="card-container">
+        <div class="card">
+            <p>"Absolutely loved the service, my dog was so happy!"</p>
+            <h4>- Alice</h4>
+        </div>
+
+        <div class="card">
+            <p>"Booking was quick and the staff were very friendly."</p>
+            <h4>- Peem</h4>
+        </div>
+
+        <div class="card">
+            <p>"Reliable and professional, I trust them with my pet."</p>
+            <h4>- Preeti</h4>
+        </div>
+    </div>
+</div>
+
+<!-- NEW: Trust -->
+<div class="section safe-section">
+    <h2>Your Pet is Safe With Us 🛡️</h2>
+
+    <div class="safe-container">
+        <div class="safe-card">
+            <div class="safe-icon">✔️</div>
+            <h4>Verified Professionals</h4>
+            <p>Only trained and trusted experts handle your pets.</p>
+        </div>
+
+        <div class="safe-card">
+            <div class="safe-icon">🔍</div>
+            <h4>Background Checked</h4>
+            <p>All staff are verified for safety and reliability.</p>
+        </div>
+
+        <div class="safe-card">
+            <div class="safe-icon">🚑</div>
+            <h4>Emergency Support</h4>
+            <p>Quick response for any urgent pet care needs.</p>
+        </div>
+    </div>
+</div>
+
+<!-- NEW: FAQ -->
+<div class="section faq-section">
+    <h2>FAQs ❓</h2>
+
+    <div class="faq-container">
+
+        <div class="faq-item">
+            <h4>Can I cancel my booking?</h4>
+            <p>Yes, you can cancel anytime before the scheduled service.</p>
+        </div>
+
+        <div class="faq-item">
+            <h4>Are your vets certified?</h4>
+            <p>Yes, all our vets are licensed and experienced professionals.</p>
+        </div>
+
+    </div>
+</div>
+
+<!-- How it works -->
+<div class="section">
+    <h2>How It Works ⚡</h2>
+<div class="step-box modern-steps">
+    <div class="step-card">
+        <div class="step-icon">🐾</div>
+        <h4>1. Select Pet</h4>
+        <p>Choose your pet type</p>
+    </div>
+
+    <div class="step-card">
+        <div class="step-icon">🛠️</div>
+        <h4>2. Choose Service</h4>
+        <p>Pick what your pet needs</p>
+    </div>
+
+    <div class="step-card">
+        <div class="step-icon">⏰</div>
+        <h4>3. Pick Time</h4>
+        <p>Select your schedule</p>
+    </div>
+
+    <div class="step-card">
+        <div class="step-icon">✅</div>
+        <h4>4. Confirm</h4>
+        <p>Book instantly</p>
+    </div>
+</div>
+</div>
+
+<!-- NEW: CTA -->
+<div class="cta-section-white">
+    <div class="cta-card">
+        <h2>Ready to Book Your Pet’s Service? 🐾</h2>
+        <p>Quick, easy, and trusted pet care at your fingertips.</p>
+        <a href="Booking.html" class="cta-btn">Book Now</a>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <p>🐾 PetCare © 2026 | All Rights Reserved</p>
+</footer>
+
+<script>
+
+function logout() {
+    localStorage.clear();
+    alert("Logged out!");
+    window.location.href = "index.html";
+}
+
+function toggleMenu() {
+    let menu = document.getElementById("sideMenu");
+    let overlay = document.getElementById("overlay");
+
+    if (menu.style.right === "0px") {
+        menu.style.right = "-270px";
+        overlay.style.display = "none";
+    } else {
+        menu.style.right = "0px";
+        overlay.style.display = "block";
+    }
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - CareMyPet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">
+    <div class="header-left">
+        <img src="images/care.jpg" alt="logo">
+        <h2>CareMyPet</h2>
+    </div>
+
+    <div>
+        <a href="login.html">Login</a>
+    </div>
+</div>
+
+<div class="overlay">
+    <div class="card">
+        <h2>Create Account 🐾</h2>
+
+        <!-- Name -->
+        <input id="regName" placeholder="Full Name">
+        <div class="error" id="nameError"></div>
+
+        <!-- Email -->
+        <input id="regEmail" type="email" placeholder="Email">
+        <div class="error" id="emailError"></div>
+
+        <!-- Password -->
+        <div style="position: relative;">
+            <input id="regPassword" type="password" placeholder="Password">
+            <span onclick="togglePassword('regPassword', this)" 
+                style="position:absolute; right:10px; top:50%; transform:translateY(-50%); cursor:pointer;">
+                👁
+            </span>
+        </div>
+        <div class="error" id="passwordError"></div>
+
+        <!-- Confirm Password -->
+        <div style="position: relative;">
+            <input id="confirmPassword" type="password" placeholder="Confirm Password">
+            <span onclick="togglePassword('confirmPassword', this)" 
+                style="position:absolute; right:10px; top:50%; transform:translateY(-50%); cursor:pointer;">
+                👁
+            </span>
+        </div>
+        <div class="error" id="confirmError"></div>
+
+        <!-- Register Button -->
+        <button onclick="registerUser()">Register</button>
+
+        <p>Already have account? <a href="login.html">Login</a></p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
